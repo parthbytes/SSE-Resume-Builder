@@ -1,4 +1,3 @@
-/* CSS variables controlled by JavaScript for color and font switching */
 :root {
   --accent-color: #2563eb;
   --resume-font: Arial, Helvetica, sans-serif;
@@ -9,7 +8,6 @@
   --border-color: #e5e7eb;
 }
 
-/* Basic reset */
 * {
   box-sizing: border-box;
   margin: 0;
@@ -23,7 +21,6 @@ body {
   line-height: 1.5;
 }
 
-/* Header and toolbar */
 .app-header {
   background-color: var(--bg-white);
   border-bottom: 1px solid var(--border-color);
@@ -89,7 +86,6 @@ body {
   cursor: pointer;
 }
 
-/* Buttons */
 .btn {
   padding: 8px 14px;
   border-radius: 6px;
@@ -147,7 +143,6 @@ body {
   background-color: #fef2f2;
 }
 
-/* Main Desktop Layout: Form Left, Preview Right */
 .app-container {
   display: grid;
   grid-template-columns: 44% 56%;
@@ -158,7 +153,6 @@ body {
   align-items: start;
 }
 
-/* Form Panel */
 .form-panel {
   display: flex;
   flex-direction: column;
@@ -229,7 +223,6 @@ body {
   resize: vertical;
 }
 
-/* Dynamic entry cards (Education, Projects, Experience) */
 .entry-list {
   display: flex;
   flex-direction: column;
@@ -266,13 +259,11 @@ body {
   grid-column: 1 / -1;
 }
 
-/* Preview Panel */
 .preview-panel {
   position: sticky;
   top: 20px;
 }
 
-/* Base Resume Sheet */
 .resume {
   background-color: var(--bg-white);
   font-family: var(--resume-font);
@@ -358,10 +349,6 @@ body {
   background-color: #ffffff;
 }
 
-/* ===========================
-   TEMPLATE 1: CLASSIC
-   Single-column clean layout
-   =========================== */
 .template-classic {
   padding: 36px;
 }
@@ -398,10 +385,6 @@ body {
   padding-bottom: 4px;
 }
 
-/* ===========================
-   TEMPLATE 2: MODERN
-   Colored header + 2-column layout
-   =========================== */
 .template-modern .resume-header {
   background-color: var(--accent-color);
   color: #ffffff;
@@ -461,9 +444,6 @@ body {
   gap: 2px;
 }
 
-/* ===========================
-   RESPONSIVE (TABLET & MOBILE)
-   =========================== */
 @media (max-width: 960px) {
   .app-container {
     grid-template-columns: 1fr;
@@ -504,9 +484,6 @@ body {
   }
 }
 
-/* ===========================
-   PRINT CSS (A4 PDF DOWNLOAD)
-   =========================== */
 @page {
   size: A4;
   margin: 0;
