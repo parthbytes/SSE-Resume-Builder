@@ -1,7 +1,5 @@
-// Key used to store and retrieve resume data in LocalStorage
 const STORAGE_KEY = "resumeBuilderData";
 
-// Main data object that holds everything the user types
 let resumeData = {
   personal: {
     fullName: "",
@@ -23,12 +21,10 @@ let resumeData = {
   }
 };
 
-// Save resume data to LocalStorage as a JSON string
 function saveData() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(resumeData));
 }
 
-// Load saved resume data from LocalStorage (if it exists)
 function loadData() {
   const saved = localStorage.getItem(STORAGE_KEY);
 
@@ -42,17 +38,14 @@ function loadData() {
       if (Array.isArray(parsed.experience)) resumeData.experience = parsed.experience;
       if (parsed.settings) resumeData.settings = parsed.settings;
     } catch (error) {
-      // If stored data is corrupted, keep the default empty object
     }
   } else {
-    // First visit: start with one empty card in each section
     resumeData.education.push({ degree: "", school: "", year: "", score: "" });
     resumeData.projects.push({ title: "", tech: "", description: "" });
     resumeData.experience.push({ role: "", company: "", duration: "", description: "" });
   }
 }
 
-// Apply template, accent color, and font settings to the page
 function applySettings() {
   const preview = document.getElementById("resumePreview");
   const classicBtn = document.getElementById("classicTemplateBtn");
@@ -60,14 +53,11 @@ function applySettings() {
   const colorInput = document.getElementById("accentColorInput");
   const fontSelect = document.getElementById("fontSelect");
 
-  // Update CSS variables
   document.documentElement.style.setProperty("--accent-color", resumeData.settings.accentColor);
   document.documentElement.style.setProperty("--resume-font", resumeData.settings.fontFamily);
 
-  // Switch template class
   preview.className = "resume template-" + resumeData.settings.template;
 
-  // Highlight active template button
   if (resumeData.settings.template === "modern") {
     modernBtn.classList.add("active");
     classicBtn.classList.remove("active");
@@ -76,12 +66,10 @@ function applySettings() {
     modernBtn.classList.remove("active");
   }
 
-  // Sync toolbar inputs with saved values
   colorInput.value = resumeData.settings.accentColor;
   fontSelect.value = resumeData.settings.fontFamily;
 }
 
-// Helper function to create one labeled input or textarea inside dynamic cards
 function createField(labelText, value, placeholder, isTextarea, isFullWidth, onChange) {
   const group = document.createElement("div");
   group.className = isFullWidth ? "form-group full-width" : "form-group";
@@ -109,7 +97,6 @@ function createField(labelText, value, placeholder, isTextarea, isFullWidth, onC
   return group;
 }
 
-// Build Education form cards
 function renderEducationForm() {
   const container = document.getElementById("educationList");
   container.innerHTML = "";
@@ -161,7 +148,6 @@ function renderEducationForm() {
   }
 }
 
-// Build Project form cards
 function renderProjectForm() {
   const container = document.getElementById("projectList");
   container.innerHTML = "";
@@ -210,7 +196,6 @@ function renderProjectForm() {
   }
 }
 
-// Build Experience form cards
 function renderExperienceForm() {
   const container = document.getElementById("experienceList");
   container.innerHTML = "";
@@ -262,7 +247,6 @@ function renderExperienceForm() {
   }
 }
 
-// Fill the static inputs (personal details and skills) from saved data
 function renderStaticInputs() {
   const personalFields = ["fullName", "jobTitle", "email", "phone", "location", "website", "summary"];
 
@@ -274,7 +258,6 @@ function renderStaticInputs() {
   document.getElementById("skills").value = resumeData.skills || "";
 }
 
-// Helper to create one item block inside the resume preview
 function createPreviewItem(title, rightText, subtitle, description) {
   const itemDiv = document.createElement("div");
   itemDiv.className = "resume-item";
@@ -313,15 +296,12 @@ function createPreviewItem(title, rightText, subtitle, description) {
   return itemDiv;
 }
 
-// Update the entire live resume preview on the right
 function updatePreview() {
   const p = resumeData.personal;
 
-  // Name and role (show simple placeholder text if empty)
   document.getElementById("previewName").textContent = p.fullName.trim() || "Your Name";
   document.getElementById("previewTitle").textContent = p.jobTitle.trim() || "Your Title / Role";
 
-  // Contact info
   const contactDiv = document.getElementById("previewContact");
   contactDiv.innerHTML = "";
   const contacts = [p.email, p.phone, p.location, p.website];
@@ -335,7 +315,6 @@ function updatePreview() {
     }
   }
 
-  // Summary section
   const summarySection = document.getElementById("previewSummarySection");
   const summaryText = p.summary.trim();
   if (summaryText) {
@@ -345,7 +324,6 @@ function updatePreview() {
     summarySection.style.display = "none";
   }
 
-  // Skills section
   const skillsSection = document.getElementById("previewSkillsSection");
   const skillsList = document.getElementById("previewSkillsList");
   skillsList.innerHTML = "";
@@ -364,7 +342,6 @@ function updatePreview() {
   }
   skillsSection.style.display = hasSkills ? "block" : "none";
 
-  // Education section
   const eduSection = document.getElementById("previewEducationSection");
   const eduList = document.getElementById("previewEducationList");
   eduList.innerHTML = "";
@@ -385,7 +362,6 @@ function updatePreview() {
   }
   eduSection.style.display = hasEducation ? "block" : "none";
 
-  // Projects section
   const projectSection = document.getElementById("previewProjectsSection");
   const projectList = document.getElementById("previewProjectsList");
   projectList.innerHTML = "";
@@ -406,7 +382,6 @@ function updatePreview() {
   }
   projectSection.style.display = hasProjects ? "block" : "none";
 
-  // Experience section
   const expSection = document.getElementById("previewExperienceSection");
   const expList = document.getElementById("previewExperienceList");
   expList.innerHTML = "";
@@ -428,7 +403,6 @@ function updatePreview() {
   expSection.style.display = hasExperience ? "block" : "none";
 }
 
-// Attach event listeners to static form inputs and toolbar buttons
 function setupEventListeners() {
   const personalFields = ["fullName", "jobTitle", "email", "phone", "location", "website", "summary"];
 
@@ -449,7 +423,6 @@ function setupEventListeners() {
     saveData();
   });
 
-  // Add buttons
   document.getElementById("addEducationBtn").addEventListener("click", function () {
     resumeData.education.push({ degree: "", school: "", year: "", score: "" });
     renderEducationForm();
@@ -468,7 +441,6 @@ function setupEventListeners() {
     saveData();
   });
 
-  // Template switch buttons
   document.getElementById("classicTemplateBtn").addEventListener("click", function () {
     resumeData.settings.template = "classic";
     applySettings();
@@ -481,27 +453,23 @@ function setupEventListeners() {
     saveData();
   });
 
-  // Accent color picker
   document.getElementById("accentColorInput").addEventListener("input", function (event) {
     resumeData.settings.accentColor = event.target.value;
     applySettings();
     saveData();
   });
 
-  // Font switcher
   document.getElementById("fontSelect").addEventListener("change", function (event) {
     resumeData.settings.fontFamily = event.target.value;
     applySettings();
     saveData();
   });
 
-  // PDF download button using browser print dialog
   document.getElementById("downloadPdfBtn").addEventListener("click", function () {
     window.print();
   });
 }
 
-// Start the app when the page finishes loading
 function init() {
   loadData();
   applySettings();
