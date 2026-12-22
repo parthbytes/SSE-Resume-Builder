@@ -42,5 +42,4 @@ A simple, beginner-friendly web app for building and downloading a clean resume 
 
 ## Live Demo
 
-_Add your GitHub Pages URL here after deploying:_
-`https://<your-username>.github.io/<repo-name>/`
+https://parthbytes.github.io/SSE-Resume-Builder/
